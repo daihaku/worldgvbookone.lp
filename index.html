@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>読者特典｜国境のない世界を設計する</title>
+<meta name="description" content="『国境のない世界を設計する』の読者だけが受け取れる、四つの道 判断フローチャートと、著者に直接質問や反論を送れる反論ボックスのご案内です。">
+<style>
+  :root {
+    --blue-deep: #0F2C52;
+    --blue-line: #6E92C4;
+    --paper: #F7F8FA;
+    --ink: #1C2430;
+    --ink-soft: #4A5565;
+    --green: #1E9A52;
+    --green-dark: #167A40;
+    --rule: #D5DBE4;
+    --note-bg: #FFF6DE;
+    --note-line: #D9A526;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 17px;
+    line-height: 1.9;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 0 22px; }
+
+  /* ボタン */
+  .btn {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    background: var(--green);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--green-dark);
+    transition: background-color .15s;
+  }
+  .btn:hover { background: var(--green-dark); }
+  .btn:focus-visible, summary:focus-visible { outline: 3px solid #FFD54A; outline-offset: 3px; }
+  .btn-note { text-align: center; font-size: 14px; color: var(--ink-soft); margin: 12px 0 0; }
+
+  /* ヒーロー：設計図（青図）の方眼 */
+  .hero {
+    background-color: var(--blue-deep);
+    background-image:
+      linear-gradient(rgba(110,146,196,.28) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,146,196,.28) 1px, transparent 1px),
+      linear-gradient(rgba(110,146,196,.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,146,196,.12) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    color: #fff;
+    padding: 64px 0 56px;
+    border-bottom: 6px solid var(--green);
+  }
+  .hero .book {
+    font-size: 15px;
+    color: #BFD2EE;
+    margin: 0 0 20px;
+    letter-spacing: 0.06em;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 7.2vw, 46px);
+    text-wrap: balance;
+    line-height: 1.35;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .hero h2 {
+    margin: 0 0 26px;
+    font-size: clamp(21px, 5.4vw, 34px);
+    text-wrap: balance;
+    line-height: 1.4;
+    font-weight: 800;
+    color: #FFFFFF;
+    border-left: 6px solid var(--green);
+    padding-left: 14px;
+  }
+  .hero p.lead { margin: 0 0 32px; font-size: 18px; color: #E6EEF9; }
+  .hero .btn-note { color: #BFD2EE; }
+
+  /* セクション共通 */
+  section { padding: 56px 0; }
+  section + section { border-top: 1px solid var(--rule); }
+  h3.sec {
+    margin: 0 0 28px;
+    font-size: clamp(22px, 5.8vw, 30px);
+    text-wrap: balance;
+    line-height: 1.45;
+    font-weight: 800;
+    color: var(--blue-deep);
+  }
+  p { margin: 0 0 1.2em; }
+
+  /* 特典1：大きく見せる */
+  .gift1 { margin-bottom: 48px; }
+  .gift1 h4 { margin: 0 0 6px; font-size: 22px; line-height: 1.5; color: var(--blue-deep); }
+  .gift1 .meta { margin: 0 0 18px; font-size: 14px; color: var(--ink-soft); }
+  .route {
+    max-width: 420px;
+    margin: 0 0 22px;
+    padding: 26px 22px 14px;
+    background: #fff;
+    border: 1px solid var(--rule);
+  }
+  .route p { margin: 0; }
+  .route-title { font-size: 28px; font-weight: 800; line-height: 1.4; color: var(--blue-deep); }
+  .route-sub { font-size: 14px; color: var(--ink-soft); margin: 4px 0 18px !important; }
+  .r {
+    display: flex; align-items: center;
+    margin: 0 0 11px !important; padding: 10px 14px;
+    border: 2px solid; border-radius: 12px;
+    font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--ink);
+  }
+  .r span {
+    flex: none; width: 34px; height: 34px; margin-right: 12px;
+    border-radius: 50%; color: #fff; text-align: center; line-height: 34px; font-size: 18px;
+  }
+  .r-a { background: #ECECEC; border-color: #8A8A8A; } .r-a span { background: #8A8A8A; }
+  .r-b { background: #DDF0E4; border-color: #4E9A6B; } .r-b span { background: #4E9A6B; }
+  .r-c { background: #FCEBD2; border-color: #C98A35; } .r-c span { background: #C98A35; }
+  .r-d { background: #DCE5F8; border-color:
